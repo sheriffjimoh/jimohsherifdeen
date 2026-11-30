@@ -6,7 +6,7 @@ const categories = [
   { id: 'all', label: 'All', icon: Layers },
   { id: 'saas', label: 'SaaS', icon: Globe },
   { id: 'web', label: 'Web', icon: Globe },
-  { id: 'mobile', label: 'Mobile', icon: Smartphone },
+  //{ id: 'mobile', label: 'Mobile', icon: Smartphone },
   { id: 'extension', label: 'Extension', icon: Globe },
 ] as const;
 
@@ -53,6 +53,11 @@ function BentoCard({ project, size }: { project: ProjectFields; size: 'large' | 
 </div>
 
       <div className="p-5">
+        <Link
+          href={project.deployLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          >
         <div className="flex items-start justify-between gap-3">
           <h3 className={`font-bold text-ink-900 transition-colors group-hover:text-brand-600 ${isLarge ? 'text-xl' : 'text-base'}`}>
             {project.title}
@@ -72,6 +77,7 @@ function BentoCard({ project, size }: { project: ProjectFields; size: 'large' | 
             </span>
           ))}
         </div>
+        </Link>
       </div>
     </article>
   );
@@ -94,6 +100,7 @@ export  function Projects({ projects }: { projects: projectProps }) {
   }, [filter]);
 
 
+   console.log('Filtered Items:', filteredItems); // Debugging line to check filtered items
   return (
     <section id="works" className="relative py-28 lg:py-36">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
