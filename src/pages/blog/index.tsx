@@ -22,8 +22,6 @@ export default function Index({ articles }: { articles: Article[] }) {
   const featured = filtered[0];
   const rest = filtered.slice(1);
 
-  console.log('filtered', filtered);
-
   return (
     <>
       <Head>

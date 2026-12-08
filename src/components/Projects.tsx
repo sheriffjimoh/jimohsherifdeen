@@ -100,7 +100,6 @@ export  function Projects({ projects }: { projects: projectProps }) {
   }, [filter]);
 
 
-   console.log('Filtered Items:', filteredItems); // Debugging line to check filtered items
   return (
     <section id="works" className="relative py-28 lg:py-36">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
